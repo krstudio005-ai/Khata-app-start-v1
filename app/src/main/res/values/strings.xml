@@ -1,0 +1,45 @@
+<resources>
+    <string name="app_name">Khata Stock</string>
+    <string name="app_default_display_name">Khata &amp; Stock Manager</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_khata">Khata</string>
+    <string name="nav_inventory">Inventory</string>
+    <string name="nav_sales">Sales</string>
+    <string name="nav_more">More</string>
+
+    <!-- Auth & Onboarding -->
+    <string name="onboarding_title">Run Your Shop With Clarity</string>
+    <string name="onboarding_subtitle">Track Udhaar khata, manage stock &amp; refills, bill faster at the counter, and prepare WhatsApp reminders — zero-cost &amp; cloud synced.</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="sign_in_email">Continue with Email</string>
+    <string name="continue_as_guest">Continue as Guest</string>
+    <string name="guest_temporary_note">Try immediately without an account. Guest data is temporary until you link Google or Email in Settings.</string>
+    <string name="auth_security_note">Private business-scoped Cloud Firestore on the Spark no-cost plan. Upgrade guest sessions anytime without losing data.</string>
+    <string name="business_setup_title">Set Up Your Shop</string>
+    <string name="business_setup_subtitle">Configure your store identity to start recording khata, stock, and sales.</string>
+    <string name="get_started">Start Managing Shop</string>
+
+    <!-- Dashboard -->
+    <string name="quick_add_udhaar">Add Udhaar</string>
+    <string name="quick_receive_payment">Receive Pay</string>
+    <string name="quick_new_sale">New Sale</string>
+    <string name="quick_add_stock">Add Stock</string>
+    <string name="quick_add_product">Add Product</string>
+    <string name="quick_add_customer">Add Customer</string>
+    <string name="quick_add_expense">Add Expense</string>
+    <string name="profit_disclaimer">Estimated from recorded sales, moving weighted-average COGS, and logged operating expenses (excludes GST collected).</string>
+
+    <!-- Common -->
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="retry">Retry</string>
+    <string name="confirm">Confirm</string>
+    <string name="search">Search</string>
+    <string name="export_pdf">Share PDF</string>
+    <string name="export_csv">Share CSV</string>
+    <string name="share_whatsapp">Open WhatsApp</string>
+    <string name="copy_message">Copy Message</string>
+    <string name="whatsapp_honesty_notice">WhatsApp Click-to-Chat opens WhatsApp with a prefilled draft via free wa.me links. You always review and press Send manually.</string>
+</resources>

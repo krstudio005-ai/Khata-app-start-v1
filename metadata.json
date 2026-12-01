@@ -1,0 +1,6 @@
+{
+  "name": "Khata Stock",
+  "description": "Daily Udhaar Khata, inventory, billing, supplier purchases, expenses, WhatsApp reminders, and business analytics for Indian shops and retailers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

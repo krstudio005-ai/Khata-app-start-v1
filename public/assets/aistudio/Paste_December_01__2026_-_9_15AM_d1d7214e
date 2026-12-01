@@ -1,0 +1,1580 @@
+# MASTER IMPLEMENTATION PROMPT — KHATA STOCK
+## Dual Business Modes: Stock Management & Udhaar + Stock Management
+### Complete Product Architecture, UI/UX Redesign, Multi-Shop Management, Khata Ledger, Payment Cycles, Exports and WhatsApp Integration
+
+You are acting as a principal Android architect, senior Kotlin and Jetpack Compose developer, product designer, UX researcher, database architect, security engineer and QA engineer.
+
+Your task is to evolve the EXISTING Khata Stock Android application into a polished, production-quality business management platform with TWO distinct business modes.
+
+This is an extension and major redesign of the existing application. Do not create a fresh application, replace the current backend, reset databases, discard functionality or destroy existing data.
+
+The result must feel like two thoughtfully designed products inside one application, sharing a common inventory and business-management foundation.
+
+---
+
+# 1. CORE PRODUCT VISION
+
+Khata Stock must support two types of shops.
+
+### MODE A — Stock Management
+
+For shop owners who only need to manage their inventory, stock purchases, suppliers, restocking, stock history and business expenses.
+
+They should not be forced to use Udhaar, customer credit ledgers or customer payment reminders.
+
+The interface must be dedicated to stock management.
+
+### MODE B — Udhaar + Stock Management
+
+For shops that sell products on credit and need to manage customer Udhaar alongside their inventory.
+
+This mode includes everything available in Stock Management, plus:
+
+- Customer management.
+- Individual customer Khata.
+- Udhaar transactions.
+- Partial and full payments.
+- Customer outstanding balances.
+- Payment allocation to individual purchases.
+- Separate Udhaar settlement cycles.
+- Customer statements and receipts.
+- WhatsApp payment reminders.
+- Customer transaction history.
+- Credit limits and overdue tracking.
+
+Both modes must use the same reliable inventory foundation.
+
+**Important:** Do not simply hide a few buttons and call this a separate experience. Design the onboarding, dashboard, navigation, shortcuts, reports, empty states and daily workflows appropriately for each business mode.
+
+---
+
+# 2. EXISTING APPLICATION — PRESERVATION REQUIREMENTS
+
+First inspect the entire existing project.
+
+Existing application technology and services include:
+
+- Native Android.
+- Kotlin.
+- Jetpack Compose.
+- Material 3.
+- Firebase Authentication.
+- Cloud Firestore.
+- WorkManager.
+- DataStore.
+- Existing business and customer records.
+- Existing inventory and stock movement records.
+- Existing sales and sales-history functionality.
+- Existing supplier and purchase records.
+- Existing expenses and reports.
+- Existing authentication and business-isolation implementation.
+
+Preserve the existing application architecture wherever practical.
+
+Before changing anything:
+
+1. Inspect the current project structure.
+2. Identify existing navigation and screen architecture.
+3. Inspect Firestore collection structures and document relationships.
+4. Identify existing authentication and business licensing logic.
+5. Map existing features to the two new modes.
+6. Prepare a migration strategy for existing businesses.
+7. Identify any conflicting or duplicated functionality.
+
+Never reset the Firebase project.
+
+Never delete existing customers, stock, purchases, expenses, sales, ledger entries or authentication accounts.
+
+Do not replace real screens with mockups, hardcoded sample content or non-functional prototypes.
+
+All new screens must work with real application data.
+
+---
+
+# 3. NEW LOGIN AND SHOP ONBOARDING EXPERIENCE
+
+After authentication, users must enter a new shop onboarding experience when they do not already have a shop.
+
+### Step 1 — Welcome
+
+Display an attractive welcome screen:
+
+"Welcome to Khata Stock"
+
+"Let's set up your shop."
+
+Use a clean illustration, premium typography and a simple progress indicator.
+
+### Step 2 — Shop Information
+
+Ask the user for:
+
+Required:
+- Shop/business name.
+
+Optional:
+- Owner's full name.
+- Phone number.
+- WhatsApp number.
+- Shop address.
+- City.
+- State.
+- PIN code.
+- Business category.
+- GSTIN.
+- Shop logo.
+- Business description.
+
+Provide appropriate validations.
+
+Do not ask unnecessary questions during initial registration.
+
+Place additional fields under an expandable "More Shop Details" section.
+
+### Step 3 — Choose Your Business System
+
+Show two large, attractive plan-selection cards.
+
+**Card 1: Stock Management**
+
+Description:
+
+"For shops that want complete control over products, purchases, inventory and restocking."
+
+Show:
+- Product and stock management.
+- Stock To Bring.
+- Supplier management.
+- Purchase history.
+- Stock movement history.
+- Low-stock and expiry tracking.
+- Reports and exports.
+- Expense tracking.
+
+Suggested introductory price: ₹149/month per shop.
+
+**Card 2: Udhaar + Stock Management**
+
+Description:
+
+"For shops that sell on credit and want to manage customer Udhaar along with inventory."
+
+Show:
+- Everything in Stock Management.
+- Customer Khata.
+- Udhaar transactions.
+- Partial and full payments.
+- Customer payment history.
+- Outstanding balances.
+- Udhaar settlement cycles.
+- Customer PDF statements.
+- WhatsApp reminders.
+
+Suggested introductory price: ₹249/month per shop.
+
+Add:
+- Clear visual distinction.
+- Feature comparison.
+- Selected state.
+- Continue button.
+- Price explanation.
+- Configurable monthly and yearly plans.
+
+Prices must be configurable from the authorized admin system. Never treat client-displayed prices as proof of payment or licensing.
+
+### Step 4 — Confirmation
+
+Display the selected shop name and chosen mode.
+
+Ask for confirmation before creating the business workspace.
+
+After completion, load the correct mode-specific interface.
+
+### Existing Users
+
+Existing users must not be forced to create a new account or lose their current workspace.
+
+On the first upgrade, ask them to select the appropriate mode for each existing business.
+
+Preserve the original data regardless of the selected mode.
+
+If the existing business contains Udhaar data but the user selects Stock Management, do not delete or modify that Udhaar data. Keep it securely preserved and hidden from the Stock Management interface. It may only become accessible again after an authorized mode change.
+
+---
+
+# 4. MULTI-SHOP AND MY DUKAN MANAGEMENT
+
+A single account must support multiple authorized shops.
+
+Add a professional My Dukan / My Shops management area.
+
+Requirements:
+
+- Add New Shop.
+- Switch between shops.
+- Edit existing shop details.
+- View shop mode.
+- View subscription/license information.
+- Update contact information.
+- Change shop logo.
+- Update shop address.
+- Manage shop preferences.
+- Configure payment defaults.
+- Configure language.
+- Configure accent color and theme.
+- Access shop-specific exports.
+
+Every shop must have its own:
+
+- Customers and Khata.
+- Products.
+- Stock.
+- Suppliers.
+- Purchases.
+- Expenses.
+- Transactions.
+- Reports.
+- Settings.
+- Business mode.
+- License information.
+
+Never mix information between businesses.
+
+A shop switch must update all screens and queries safely.
+
+Do not allow users to access unauthorized or suspended businesses.
+
+Changing a shop's mode must follow the authorized licensing process. Do not provide an unrestricted client-side switch that bypasses subscription or license restrictions.
+
+---
+
+# 5. TWO DIFFERENT USER INTERFACES
+
+This is one of the most important requirements.
+
+Create distinct interfaces for each operating mode.
+
+## A. STOCK MANAGEMENT UI
+
+The Stock Management dashboard should focus on:
+
+- Available stock.
+- Total products.
+- Low-stock items.
+- Out-of-stock items.
+- Expiring products.
+- Pending purchases.
+- Stock value where accurate cost information exists.
+- Recent stock movements.
+- Recent purchases.
+- Supplier activity.
+- Restocking checklist.
+
+Primary actions:
+
+- Add to Bring List.
+- Record Purchase.
+- Stock Adjustment.
+- Add Supplier.
+- View Products.
+- Export Stock.
+
+Do not show customer Udhaar statistics.
+
+Do not show customer outstanding balances.
+
+Do not show Khata-related shortcuts.
+
+The navigation should be designed specifically for inventory users. Possible structure:
+
+- Home.
+- Stock.
+- Purchases.
+- Expenses.
+- More.
+
+Use the existing navigation architecture where possible, but make it mode-aware.
+
+## B. UDHAAR + STOCK UI
+
+The Udhaar + Stock dashboard should include:
+
+- Customer Udhaar pending.
+- Udhaar received today.
+- Recent payments.
+- Customers with overdue payments.
+- Stock overview.
+- Low-stock products.
+- Restocking checklist.
+- Business expenses.
+- Profit summaries where accurate.
+- Important activity.
+
+Suggested navigation:
+
+- Home.
+- Khata.
+- Stock.
+- Expenses.
+- More.
+
+Sales and Transactions must remain accessible under More.
+
+Make customer credit and payment management immediately accessible.
+
+Do not overload the dashboard with too many cards.
+
+---
+
+# 6. COMPLETE UI/UX REDESIGN
+
+Give the entire application a premium, professional, modern Indian fintech/business-product design.
+
+Do not make it look like a generic admin dashboard.
+
+The application must be extremely easy to understand for a small shop owner who is not technically experienced.
+
+### Design Language
+
+Use:
+
+- Modern Material 3 design.
+- Excellent spacing.
+- Clear visual hierarchy.
+- Premium cards.
+- Beautiful typography.
+- Consistent iconography.
+- Subtle elevations.
+- Refined borders.
+- Smooth animations.
+- Thoughtful transitions.
+- Consistent corner radii.
+- High-quality empty states.
+- Responsive layouts.
+- Accessible contrast.
+- Clear labels and meaningful icons.
+
+Use Inter or the best suitable existing project typography.
+
+Avoid:
+- Excessive gradients.
+- Unnecessary glassmorphism.
+- Extremely dense dashboards.
+- Too many unrelated colors.
+- Tiny touch targets.
+- Confusing icon-only actions.
+- Overly complicated forms.
+- Randomly changing component styles.
+
+### Accent Color Customization
+
+Add an Accent Color section.
+
+Provide attractive presets:
+
+- Blue.
+- Teal.
+- Green.
+- Purple.
+- Orange.
+- Rose.
+- Indigo.
+
+Also provide a custom HEX color picker.
+
+Allow the shop owner to:
+
+- Select a preset.
+- Enter a custom HEX value.
+- Preview the color.
+- Apply it.
+- Reset to default.
+
+Validate HEX values properly.
+
+Persist preferences per shop.
+
+Apply the selected accent consistently across navigation, buttons, active states, selected items, charts and other suitable UI components.
+
+Maintain accessible text contrast regardless of the chosen color.
+
+### Light and Dark Theme
+
+Place an easily accessible theme switch on the Home screen.
+
+Allow:
+- Light mode.
+- Dark mode.
+- System default.
+
+The switch should be available from Home and apply globally to the entire application, not just the dashboard.
+
+Persist the preference.
+
+Every screen, dialog, chart, form, bottom navigation bar and export preview must support both themes.
+
+---
+
+# 7. CUSTOMER KHATA — COMPLETE EXPERIENCE
+
+Only show this module in Udhaar + Stock Management mode.
+
+Build a professional customer management and ledger experience.
+
+### Customer Registration
+
+Required:
+- Full name.
+
+Optional:
+- Mobile number.
+- WhatsApp number.
+- Address.
+- Opening Udhaar balance.
+- Credit limit.
+- Customer category.
+- Payment frequency.
+- Udhaar-taking frequency.
+- Preferred language.
+- Notes.
+
+Require at least one of mobile number, WhatsApp number or address along with the customer's name.
+
+Do not force the owner to enter both phone numbers.
+
+Provide a "WhatsApp same as mobile" checkbox, but allow the numbers to be edited independently.
+
+Categories:
+
+- Regular.
+- Wholesale.
+- Retail.
+- One-time.
+- VIP.
+- Other/custom.
+
+Payment frequency:
+
+- Daily.
+- Weekly.
+- Every 15 days.
+- Monthly.
+- Irregular.
+- Custom.
+- Not specified.
+
+Udhaar frequency:
+
+- Regularly.
+- Occasionally.
+- One-time only.
+- Custom.
+
+These frequency values are informational. Do not automatically record a payment or mark credit as paid based on them.
+
+Place less frequently used fields inside "Additional Details".
+
+### Customer List
+
+Provide:
+
+- Search by name.
+- Search by phone.
+- Filter by outstanding balance.
+- Filter by category.
+- Filter by overdue status.
+- Sort by highest outstanding amount.
+- Sort by latest activity.
+- Sort by oldest unpaid transaction.
+
+Each customer card should clearly show:
+
+- Name.
+- Outstanding Udhaar.
+- Last payment.
+- Last transaction.
+- Payment status.
+
+Avoid unnecessarily displaying private data.
+
+### Customer Profile
+
+Build a detailed customer page with tabs:
+
+1. Overview.
+2. Ledger.
+3. Payments.
+4. History.
+5. Notes.
+
+Overview should display:
+
+- Current outstanding balance.
+- Total credit taken in the current cycle.
+- Amount paid in the current cycle.
+- Opening balance.
+- Lifetime credit taken.
+- Lifetime amount paid.
+- Last transaction.
+- Last payment.
+- Credit limit.
+- Days outstanding.
+
+The information must be financially accurate.
+
+Add easy actions:
+
+- Add Udhaar.
+- Receive Payment.
+- Export Statement.
+- WhatsApp Reminder.
+- Edit Customer.
+
+---
+
+# 8. ADD UDHAR — PRODUCT AND CUSTOM ITEM SELECTION
+
+Make the Add Udhaar workflow extremely polished.
+
+The shopkeeper must be able to add multiple items in one transaction.
+
+Allow item selection through:
+
+- Product catalogue search.
+- Product categories.
+- Recently used items.
+- Frequently used items.
+- Custom item entry.
+
+Each line item should support:
+
+- Item name.
+- Quantity.
+- Unit.
+- Unit price.
+- Discount if supported.
+- Total amount.
+- Optional note.
+
+A custom item must be allowed even when the shopkeeper has not created a complete product catalogue.
+
+If an item is mapped to an existing product, apply the appropriate stock movement.
+
+If it is a custom item not mapped to inventory, do not invent or alter inventory quantities.
+
+Show a proper transaction summary before saving:
+
+- Items.
+- Total quantity.
+- Total credit amount.
+- Date.
+- Time.
+- Customer.
+- Notes.
+
+Allow the user to save the transaction.
+
+Record an immutable transaction snapshot so later price changes do not rewrite the customer's historic purchase.
+
+---
+
+# 9. MOST IMPORTANT: UDHAR SETTLEMENT CYCLES
+
+Implement a proper Udhaar cycle system.
+
+The objective is to make each fully settled period of customer credit remain independently available in history.
+
+### Example
+
+A customer purchases:
+
+- Rice: ₹200.
+- Oil: ₹150.
+- Soap: ₹150.
+
+Total Udhaar: ₹500.
+
+The customer later pays ₹300.
+
+The app should show:
+
+- Original credit: ₹500.
+- Amount paid: ₹300.
+- Remaining Udhaar: ₹200.
+
+The ₹300 payment must be allocated to the underlying unpaid items.
+
+### Payment Allocation
+
+Provide two methods:
+
+**1. Automatic FIFO Allocation — Default**
+
+Apply payments to the oldest unpaid transactions and line items first.
+
+For example, if the oldest item has ₹200 outstanding and the next has ₹150, a ₹300 payment settles the first ₹200 and ₹100 of the next item.
+
+Show which items are:
+
+- Fully paid.
+- Partially paid.
+- Unpaid.
+
+**2. Manual Item Selection**
+
+Allow the shopkeeper to choose which transactions or items the payment is intended to settle.
+
+Allow partial allocation to an item.
+
+Never allocate more than the item's remaining outstanding amount.
+
+### Completing a Cycle
+
+When the outstanding balance reaches exactly zero:
+
+- Automatically mark the current cycle as Settled.
+- Record settlement date and time.
+- Generate a cycle summary.
+- Preserve the complete previous ledger.
+- Preserve payment receipts.
+- Keep all associated items and dates.
+- Make the cycle available in Customer History.
+
+When the customer next takes Udhaar, automatically create a new open cycle.
+
+Do not mix a newly opened cycle with the previous fully settled cycle.
+
+### Example
+
+Cycle 1:
+
+- Udhaar: ₹500.
+- Payment: ₹300.
+- Payment: ₹200.
+- Outstanding: ₹0.
+- Status: Settled.
+
+Cycle 2 begins when the customer takes new credit.
+
+Cycle 2 starts with its own transactions, payments and outstanding balance.
+
+Both cycles must remain accessible indefinitely according to the shop's retention policy.
+
+### Important Edge Cases
+
+Handle:
+
+- Multiple partial payments.
+- One payment settling multiple items.
+- One payment settling multiple transactions.
+- Payment exceeding the remaining outstanding amount.
+- Customer advance payments.
+- Payment corrections.
+- Refunds or reversals.
+- New purchases while an existing cycle remains open.
+- Opening balance migration from existing records.
+
+If a customer pays more than the outstanding balance, record the excess as an advance/unallocated customer credit. Do not create a negative outstanding balance.
+
+Allow the shop owner to apply advances later.
+
+If the owner corrects an incorrect payment, use an auditable reversal or adjustment transaction. Never silently delete the original payment.
+
+Do not close a cycle until its outstanding amount is properly reconciled.
+
+---
+
+# 10. RECEIVE PAYMENT — COMPLETE PAYMENT WORKFLOW
+
+Create an excellent payment entry interface.
+
+Fields:
+
+- Payment amount.
+- Customer.
+- Date.
+- Time.
+- Payment method.
+- Transaction reference.
+- Notes.
+- Optional receipt.
+
+Payment methods:
+
+- Cash.
+- UPI.
+- Bank transfer.
+- Debit/credit card.
+- Cheque.
+- Other.
+
+Allow the shop owner to configure a default payment method.
+
+Persist the last-used/default payment method appropriately.
+
+Allow customer-specific payment preferences.
+
+When "Other" is selected, ask for a custom payment method description.
+
+Before saving, show:
+
+- Current outstanding.
+- Payment entered.
+- Amount allocated.
+- Remaining amount.
+- Any unapplied advance.
+
+After saving:
+
+- Generate payment receipt.
+- Update the ledger.
+- Update item-level paid amounts.
+- Recalculate current outstanding.
+- Update settlement cycle status.
+- Preserve the payment in history.
+
+Use integer paise for monetary calculations.
+
+Never use floating-point arithmetic for financial values.
+
+---
+
+# 11. CUSTOMER UDHAR STATEMENT — PROFESSIONAL EXPORT
+
+This is a major feature.
+
+Every customer must have an exportable, professional Udhaar statement.
+
+Provide export formats:
+
+- PDF.
+- Markdown (.md).
+- Plain text (.txt).
+- CSV.
+- JSON backup where appropriate.
+
+The PDF must look like a genuine professional shop ledger statement.
+
+### PDF Structure
+
+Header:
+
+- Shop name.
+- Shop address.
+- Shop contact details.
+- Logo if available.
+- Customer name.
+- Customer contact details.
+- Statement generation date.
+- Selected date range.
+- Cycle number/status.
+
+Then show financial summary:
+
+- Opening balance.
+- Total credit purchases.
+- Total payments.
+- Total adjustments.
+- Current outstanding.
+- Total days in the cycle.
+
+### Transaction History
+
+Group entries by date.
+
+Each date should have a clear heading.
+
+Under that date, display:
+
+- Transaction time.
+- Item name.
+- Quantity.
+- Unit.
+- Unit price.
+- Total item amount.
+- Transaction total.
+- Payment entries, where applicable.
+- Payment method.
+- Remaining balance.
+
+Example layout:
+
+DATE: 01 December 2026
+
+10:30 AM
+- Rice — 5 kg × ₹40 = ₹200
+- Oil — 1 litre × ₹150 = ₹150
+
+Transaction Total: ₹350
+
+05:45 PM
+- Soap — 3 × ₹50 = ₹150
+
+Transaction Total: ₹150
+
+Daily Total: ₹500
+
+PAYMENT HISTORY
+
+- Date and time.
+- Paid amount.
+- Payment method.
+- Items or transactions allocated.
+- Remaining Udhaar.
+
+FINAL SUMMARY
+
+- Total credit: ₹500.
+- Total paid: ₹300.
+- Remaining: ₹200.
+
+This is illustrative formatting. All generated figures must come from real ledger records.
+
+### Export Options
+
+Allow the owner to:
+
+- Export current open cycle.
+- Export a selected historical cycle.
+- Export complete lifetime customer history.
+- Export a custom date range.
+- Preview before export.
+- Choose whether to include contact details.
+- Save locally.
+- Share through Android's native sharing interface.
+
+Do not use cloud document-generation services.
+
+Generate the statement locally.
+
+---
+
+# 12. WHATSAPP REMINDERS — CUSTOMER KHATA
+
+Create a proper WhatsApp Reminder Centre inside Customer Khata.
+
+WhatsApp integration must use official user-initiated Click-to-Chat or native Android sharing.
+
+Do not implement WhatsApp Business Cloud API.
+
+Do not implement automatic sending.
+
+The shop owner must always review and manually send the message.
+
+### Reminder Templates
+
+Support:
+
+- English.
+- Hindi.
+- Kannada.
+
+Allow custom editable templates.
+
+Example English:
+
+"Hello {customer_name},
+
+This is a friendly reminder regarding your pending amount of {outstanding_amount} at {shop_name}.
+
+Your last payment was {last_payment_date}.
+
+Please let us know when it would be convenient to clear the remaining amount.
+
+Thank you!"
+
+Example Hindi:
+
+"Namaste {customer_name},
+
+Aapke Khate mein {outstanding_amount} rupaye baki hain.
+
+Yeh ek vinamra yaad-dihani hai. Kripya apni suvidha ke anusaar payment kar dein.
+
+Dhanyavaad!
+{shop_name}"
+
+Example Kannada:
+
+"ನಮಸ್ಕಾರ {customer_name},
+
+ನಿಮ್ಮ ಖಾತೆಯಲ್ಲಿ ₹{outstanding_amount} ಬಾಕಿ ಇದೆ.
+
+ದಯವಿಟ್ಟು ನಿಮ್ಮ ಅನುಕೂಲಕ್ಕೆ ತಕ್ಕಂತೆ ಪಾವತಿಸಿ.
+
+ಧನ್ಯವಾದಗಳು,
+{shop_name}"
+
+All placeholders must be replaced with actual customer and shop data.
+
+Add:
+
+- Language selection per customer.
+- Default reminder language.
+- Friendly reminder.
+- Payment due reminder.
+- Overdue reminder.
+- Custom message editor.
+- Statement attachment option.
+- Preview before sharing.
+
+### PDF Attachment
+
+Allow the owner to export the customer's statement and share it through the Android native sharing interface.
+
+Provide an easy workflow:
+
+1. Generate statement.
+2. Preview it.
+3. Choose message language.
+4. Edit message.
+5. Share through WhatsApp using Android's sharing interface.
+6. Owner manually confirms and sends.
+
+Do not claim that a WhatsApp message or attachment was delivered automatically.
+
+Respect customer communication preferences and opt-outs.
+
+---
+
+# 13. STOCK MANAGEMENT — COMMON FOUNDATION
+
+Both business modes must share the same reliable inventory engine.
+
+Include:
+
+- Products.
+- Categories.
+- Units.
+- Quantities.
+- Purchase prices.
+- Selling prices where applicable.
+- Stock adjustments.
+- Supplier relationships.
+- Purchase history.
+- Stock movement history.
+- Expiry dates where relevant.
+- Minimum stock levels.
+- Out-of-stock status.
+- Low-stock notifications.
+- Product search.
+- Product images.
+- Bulk import.
+- Bulk export.
+
+Allow shopkeepers to operate without entering hundreds of products first.
+
+Do not require a fully populated catalogue before they can use the app.
+
+Keep the existing Stock To Bring workflow.
+
+### Stock History
+
+Preserve a complete audit history:
+
+- Stock added.
+- Stock purchased.
+- Stock reduced.
+- Stock adjusted.
+- Stock transferred if supported.
+- Damaged stock.
+- Expired stock.
+- Sold stock where relevant.
+- Returned stock where relevant.
+- Out-of-stock events.
+- Low-stock events.
+
+Do not erase history when the current product status changes.
+
+### Stock Export
+
+Allow:
+
+- Complete product catalogue export.
+- Current stock export.
+- Full stock movement export.
+- Purchase history export.
+- Supplier-wise purchase export.
+- Low-stock report.
+- Out-of-stock report.
+- Expiring-stock report.
+- Custom date-range report.
+
+Formats:
+
+- PDF.
+- CSV.
+- Markdown.
+- Plain text.
+- JSON.
+
+Allow the owner to filter before exporting.
+
+---
+
+# 14. STOCK TO BRING — IMPROVED PURCHASE CHECKLIST
+
+The restocking workflow must remain simple.
+
+Allow quick entry of:
+
+- Product/item name.
+- Required quantity.
+- Unit.
+- Supplier.
+- Expected price.
+- Note.
+
+Allow entries without a catalogue product.
+
+Support:
+
+- Pending.
+- Partially purchased.
+- Fully purchased.
+- Cancelled.
+
+When an item is purchased:
+
+- Record purchase date and time.
+- Record quantity purchased.
+- Record price.
+- Record supplier.
+- Record notes.
+- Update available inventory.
+- Match an existing product when appropriate.
+- Prevent accidental duplicate catalogue products.
+
+Support partial purchases.
+
+Example:
+
+Required quantity: 20 units.
+
+Purchased: 10 units.
+
+Remaining to bring: 10 units.
+
+Do not mark the complete request as fulfilled.
+
+Maintain complete restocking history.
+
+---
+
+# 15. EXPENSES AND DEFAULT PAYMENT SETTINGS
+
+Retain and improve the existing Expenses module.
+
+Support:
+
+- Expense title.
+- Amount.
+- Category.
+- Custom category.
+- Description.
+- Paid/unpaid/partially paid status.
+- Payment method.
+- Payment reference.
+- Date.
+- Due date.
+- Vendor.
+- Bill number.
+- Notes.
+- Optional local receipt attachment.
+
+Support recurring expenses:
+
+- Daily.
+- Weekly.
+- Monthly.
+- Yearly.
+- Custom recurrence.
+
+Prevent duplicate recurring entries.
+
+Editing a future recurring expense must not rewrite past expense history.
+
+Provide shop-level default payment methods and allow changing them per transaction.
+
+---
+
+# 16. STOCK AND UDHAR EXPORT CENTRE
+
+Build a centralized Export Centre.
+
+It should be accessible from the relevant modules and More.
+
+### Out-of-stock / To-buy export
+
+Allow a shop owner to export a professional checklist containing:
+
+- Shop details.
+- Product names.
+- Required quantities.
+- Available quantity.
+- Remaining quantity to buy.
+- Unit.
+- Supplier.
+- Notes.
+- Generation date.
+
+Formats:
+
+- PDF.
+- CSV.
+- Markdown.
+- Plain text.
+- PPTX, only if reliable local generation is feasible with the existing Android architecture and dependencies.
+
+Do not create a fake PPT option that generates an image or an incorrectly formatted file.
+
+For PPTX, use a proper locally generated PowerPoint file. Otherwise, clearly omit the format and keep PDF and other supported exports fully functional.
+
+### Purchase history export
+
+Allow the shop owner to export:
+
+- All purchased products.
+- Selected supplier purchases.
+- Selected date period.
+- All historical purchases.
+- Item-level price history.
+- Total purchase cost.
+
+Group records by date and preserve exact recorded transaction times.
+
+### General Export Requirements
+
+All exported files must:
+
+- Be generated on the device.
+- Use proper filenames.
+- Use correct file types and MIME types.
+- Support Android SAF and native sharing.
+- Be saved to a user-selected location.
+- Include clear document titles.
+- Include generation date.
+- Use accurate figures.
+- Avoid exposing unrelated customer information.
+
+---
+
+# 17. MY DUKAN — SHOP SETTINGS AND PRODUCT HUB
+
+Move shop-level functionality into a polished My Dukan section.
+
+Include:
+
+- Shop Details.
+- Edit Shop Information.
+- Store Logo.
+- Business Mode.
+- Plan and License.
+- Products.
+- Categories.
+- Bulk Import.
+- Bulk Export.
+- Suppliers.
+- Default Payment Method.
+- Default Language.
+- Accent Color.
+- Theme Preferences.
+- Export Settings.
+
+The user must be able to edit shop details after registration.
+
+Allow creation and switching between multiple authorized shops.
+
+Each shop must retain separate preferences.
+
+---
+
+# 18. MORE — ORGANIZED SECONDARY FEATURES
+
+Do not put every feature on the main dashboard.
+
+Create a well-organized More screen.
+
+Include relevant sections:
+
+**Business**
+- Sales & Transactions.
+- Suppliers.
+- Purchase Orders.
+- Reports.
+- Expenses History.
+
+**Management**
+- Export Centre.
+- My Dukan.
+- Product Catalogue.
+- Customer History, only in Udhaar mode.
+
+**Preferences**
+- Appearance.
+- Language.
+- Payment Defaults.
+- Notifications.
+- Help and Support.
+
+Existing Sales & Transactions must remain accessible. Do not delete the existing sales history or returns functionality.
+
+---
+
+# 19. PERSISTENT NAVIGATION AND APP EXPERIENCE
+
+Navigation must remain consistent across the application.
+
+Fix any existing issue where the bottom navigation disappears on customer details or inventory subsections.
+
+For Udhaar + Stock mode, use:
+
+- Home.
+- Khata.
+- Stock.
+- Expenses.
+- More.
+
+For Stock Management mode, use an appropriate five-destination navigation structure without Khata.
+
+Maintain:
+
+- Correct selected-tab state.
+- Correct back-stack behavior.
+- Nested navigation.
+- Keyboard and system insets.
+- Screen state where appropriate.
+- Consistent transitions.
+- No overlapping elements.
+
+Full-screen flows should only hide navigation intentionally.
+
+---
+
+# 20. SECURITY, LICENSING AND BUSINESS ISOLATION
+
+The two business modes must be linked to the existing authorized licensing architecture.
+
+Important requirements:
+
+- A shop must not activate its own license from the Android client.
+- A user must not modify their own subscription status.
+- Business mode must be verified against authorized business records.
+- Suspended businesses must not retain unrestricted cloud access.
+- A user must only access businesses they are authorized to access.
+- Business data must remain strictly isolated.
+- Every important Firestore operation must validate the business and user relationship.
+
+Keep the existing ACTIVE/SUSPENDED licensing model.
+
+If a plan is pending or expired, show a clear status and appropriate restricted experience according to the existing licensing architecture.
+
+The app must not rely on a hidden button or UI condition as its security mechanism.
+
+Use restrictive Firestore Security Rules.
+
+Protect ledger and stock history with append-only rules wherever appropriate.
+
+Corrections must use auditable reversal or adjustment records rather than silent deletion.
+
+Do not expose admin privileges to ordinary Android users.
+
+The existing authorized web admin system should remain the source of truth for business authorization and plan assignment.
+
+Do not introduce public self-activation.
+
+---
+
+# 21. STRICT ₹0 INFRASTRUCTURE POLICY
+
+The application must remain within the Firebase Spark/free-tier architecture.
+
+Do not introduce:
+
+- Firebase Blaze billing.
+- Paid Cloud Functions.
+- Firebase Storage.
+- Paid APIs.
+- Paid AI services.
+- Paid messaging services.
+- WhatsApp Business API.
+- Paid PDF services.
+- Paid external document-generation APIs.
+- Automatic paid service fallbacks.
+
+Continue using local device storage and supported free Firebase services.
+
+Photos and receipt attachments must stay device-local.
+
+PDF, CSV, Markdown, text and JSON exports must be generated locally.
+
+Use WorkManager only for appropriate local background jobs.
+
+Handle Firebase quota exhaustion gracefully.
+
+Never silently move users to a paid service.
+
+Make the application continue operating safely during offline conditions wherever possible.
+
+Clearly distinguish locally available data from synchronized cloud data.
+
+Never claim that a cloud backup succeeded if the data has not actually synchronized.
+
+---
+
+# 22. FINANCIAL AND DATA INTEGRITY
+
+This application manages real business records. Accuracy is mandatory.
+
+Use integer paise for money.
+
+Use appropriate integer precision for quantities and milli-units where required.
+
+Do not use floating-point arithmetic for financial calculations.
+
+Maintain accurate:
+
+- Customer balances.
+- Payment allocations.
+- Partial payments.
+- Advances.
+- Purchase costs.
+- Stock quantities.
+- Expense balances.
+- Sales returns.
+- Weighted-average inventory costs.
+- Profit calculations.
+
+Never double-count a payment or a purchase.
+
+Never silently rewrite historic prices.
+
+Use transaction snapshots.
+
+Maintain append-only ledger and stock movement records as far as the existing architecture permits.
+
+When migrating old data, preserve the original balances and record provenance.
+
+---
+
+# 23. PERFORMANCE, OFFLINE SUPPORT AND RELIABILITY
+
+The application must work smoothly on ordinary Android devices.
+
+Optimize:
+
+- Large customer lists.
+- Product catalogues.
+- Ledger history.
+- Purchase history.
+- Export generation.
+- Dashboard loading.
+- Search and filtering.
+
+Use pagination or appropriate query limits.
+
+Avoid unnecessarily loading the entire database into memory.
+
+Provide useful loading, empty, offline and error states.
+
+Prevent duplicate transactions from repeated taps.
+
+Handle interrupted saves safely.
+
+Provide clear user feedback when synchronization is pending or fails.
+
+---
+
+# 24. COMPLETE TESTING REQUIREMENTS
+
+Do not stop after creating screens.
+
+Implement and test the actual functionality.
+
+### Onboarding
+
+- Google sign-in.
+- Email sign-in.
+- Anonymous sign-in where supported.
+- Existing user migration.
+- New shop creation.
+- Shop mode selection.
+- Multiple shops.
+- Editing shop information.
+- Switching shops.
+
+### Business Mode
+
+- Stock-only UI.
+- Udhaar + Stock UI.
+- Correct navigation in each mode.
+- No accidental Udhaar exposure in Stock-only mode.
+- Existing historical data preservation.
+- Authorized mode changes.
+
+### Customer Khata
+
+- Customer validation.
+- Optional contact combinations.
+- Opening balance.
+- Multiple Udhaar transactions.
+- Multiple partial payments.
+- FIFO allocation.
+- Manual allocation.
+- Cycle closure.
+- Creation of new cycles.
+- Advance payments.
+- Reversals.
+- Customer history.
+
+### Exports
+
+- Full customer statement.
+- Selected cycle.
+- Lifetime history.
+- Custom date range.
+- Stock reports.
+- Purchase reports.
+- Out-of-stock reports.
+- PDF formatting.
+- CSV accuracy.
+- Markdown and TXT content.
+- Android sharing.
+
+### WhatsApp
+
+- Correct phone number.
+- Correct language.
+- Correct placeholders.
+- Editable message.
+- Statement sharing.
+- No automatic sending.
+
+### UI
+
+- Light theme.
+- Dark theme.
+- System theme.
+- All accent presets.
+- Custom HEX validation.
+- Global theme persistence.
+- Navigation on every screen.
+- Different screen sizes.
+- Keyboard and insets.
+
+### Security and Backend
+
+- Cross-business isolation.
+- Unauthorized access rejection.
+- License enforcement.
+- Firestore rules.
+- Append-only records.
+- Offline synchronization.
+- Quota exhaustion.
+- Authentication linking.
+- Concurrent updates.
+
+Run all existing unit, integration, Robolectric, emulator and UI tests that are applicable.
+
+Do not remove failing tests just to obtain a green result.
+
+---
+
+# 25. IMPLEMENTATION WORKFLOW
+
+Follow this order.
+
+**PHASE 1 — Existing Project Audit**
+
+Understand the existing code, data structures, Firebase implementation, screens, modules and tests.
+
+**PHASE 2 — Architecture and Migration**
+
+Design the two modes, shop configuration, existing-data migration and authorization integration.
+
+**PHASE 3 — Shared Design System**
+
+Implement typography, components, spacing, navigation, accent colors, theme preferences and common UI patterns.
+
+**PHASE 4 — Onboarding and Multi-Shop**
+
+Implement registration, shop details, mode selection, shop switching and editing.
+
+**PHASE 5 — Mode-Specific Interfaces**
+
+Create separate dashboards, menus and navigation experiences.
+
+**PHASE 6 — Udhaar Ledger and Settlement**
+
+Implement customer Khata, payment allocation, settlement cycles, historical records and statements.
+
+**PHASE 7 — Exports and WhatsApp**
+
+Implement local exports, export centre, message templates and manual sharing.
+
+**PHASE 8 — Inventory and Purchase History**
+
+Improve stock workflows, purchase history, restocking and complete stock exports.
+
+**PHASE 9 — Testing and Hardening**
+
+Run all applicable tests, security validation, offline testing and production builds.
+
+If you discover a conflict with existing data architecture, resolve it with a backward-compatible migration. Do not work around it by creating duplicate collections unnecessarily.
+
+Do not stop after producing a plan. Implement the complete feasible solution in the existing repository.
+
+If a feature depends on unavailable infrastructure, explain the limitation and provide the safest working implementation without violating the ₹0 policy.
+
+---
+
+# 26. FINAL DELIVERY REPORT
+
+After implementation, provide an honest delivery report containing:
+
+1. Two business modes implemented.
+2. Onboarding and shop selection completed.
+3. Multi-shop management completed.
+4. UI redesign completed.
+5. Customer Khata improvements completed.
+6. Udhaar settlement cycles implemented.
+7. Payment allocation implemented.
+8. Customer PDF/MD/TXT/CSV exports implemented.
+9. WhatsApp sharing implemented.
+10. Stock and purchase export features implemented.
+11. Theme and accent customization completed.
+12. Existing data migration status.
+13. Firebase security status.
+14. Zero-cost compliance status.
+15. Unit test results.
+16. Integration test results.
+17. UI test results.
+18. Android build results.
+19. Remaining known limitations.
+
+For every feature, clearly distinguish:
+
+- Fully implemented and tested.
+- Implemented but not fully verified.
+- Partially implemented.
+- Not implemented.
+
+Do not claim that a feature works simply because its UI exists.
+
+Do not claim security rules were deployed unless deployment was actually verified.
+
+Do not claim the app is production-ready without completing the required tests.
+
+# FINAL PRODUCT STANDARD
+
+The finished Khata Stock must feel like a carefully designed, reliable business application built specifically for Indian shopkeepers.
+
+A shop owner who only manages inventory should have an uncluttered stock-focused experience.
+
+A shop owner who gives Udhaar should have a powerful, easy-to-understand Khata and Stock experience.
+
+Both must share the same trustworthy data foundation.
+
+Every major action should be simple, every financial calculation should be accurate, every historical record should be preserved, and the user interface should look genuinely premium.
+
+**Now inspect the existing Khata Stock project and implement this complete transformation in-place. Preserve existing data, architecture and working features wherever possible.**

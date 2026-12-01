@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">खाता स्टॉक</string>
+    <string name="nav_home">होम</string>
+    <string name="nav_khata">खाता</string>
+    <string name="nav_inventory">स्टॉक</string>
+    <string name="nav_sales">बिक्री</string>
+    <string name="nav_more">अधिक</string>
+    <string name="sign_in_google">Google से साइन इन करें</string>
+    <string name="quick_add_udhaar">उधार जोड़ें</string>
+    <string name="quick_receive_payment">भुगतान लें</string>
+    <string name="quick_new_sale">नई बिक्री</string>
+    <string name="quick_add_stock">स्टॉक जोड़ें</string>
+    <string name="save">सहेजें</string>
+    <string name="cancel">रद्द करें</string>
+</resources>

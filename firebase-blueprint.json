@@ -1,0 +1,569 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated merchant user profile and app preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "email": { "type": "string", "description": "User email address." },
+        "activeBusinessId": { "type": "string", "description": "Currently selected business ID." },
+        "themeMode": { "type": "string", "enum": ["SYSTEM", "LIGHT", "DARK"] },
+        "accentPreset": { "type": "string", "enum": ["BLUE", "TEAL", "GREEN", "PURPLE", "ORANGE", "ROSE", "INDIGO", "EMERALD", "TERRACOTTA", "SAPPHIRE", "PLUM", "CUSTOM"] },
+        "customAccentHex": { "type": "string", "description": "Optional custom hex color (#RRGGBB)." },
+        "densityMode": { "type": "string", "enum": ["COMFORTABLE", "COMPACT"] },
+        "dashboardLayout": { "type": "string", "enum": ["GRID", "COMPACT"] },
+        "defaultDateRange": { "type": "string", "enum": ["TODAY", "WEEK", "MONTH", "YEAR"] },
+        "languageCode": { "type": "string", "enum": ["en", "hi", "kn"] },
+        "onboardingCompleted": { "type": "boolean" },
+        "checklistDismissed": { "type": "boolean" },
+        "dashboardWidgets": { "type": "array", "description": "Ordered visible dashboard widget keys." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "themeMode", "accentPreset", "densityMode", "languageCode", "onboardingCompleted", "checklistDismissed", "createdAt", "updatedAt"]
+    },
+    "BusinessLicense": {
+      "title": "BusinessLicense",
+      "description": "Admin-managed B2B business authorization record (read-only from Android client).",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "DEMO", "PENDING", "SUSPENDED"] },
+        "authorizedMode": { "type": "string", "enum": ["STOCK_ONLY", "UDHAAR_AND_STOCK"] },
+        "authorizedUids": { "type": "array" },
+        "authorizedEmails": { "type": "array" },
+        "planName": { "type": "string" },
+        "monthlyPriceInr": { "type": "integer" },
+        "yearlyPriceInr": { "type": "integer" },
+        "note": { "type": "string" },
+        "validUntilEpochMs": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "status", "authorizedUids"]
+    },
+    "Business": {
+      "title": "Business",
+      "description": "Shop or business tenant profile, business mode, per-shop appearance, and operational settings.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "appDisplayName": { "type": "string" },
+        "businessName": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "phone": { "type": "string" },
+        "whatsappNumber": { "type": "string" },
+        "address": { "type": "string" },
+        "city": { "type": "string" },
+        "state": { "type": "string" },
+        "pinCode": { "type": "string" },
+        "businessCategory": { "type": "string" },
+        "businessDescription": { "type": "string" },
+        "gstin": { "type": "string" },
+        "logoUri": { "type": "string" },
+        "businessMode": { "type": "string", "enum": ["STOCK_ONLY", "UDHAAR_AND_STOCK"] },
+        "modeSelectionConfirmed": { "type": "boolean" },
+        "defaultLanguage": { "type": "string", "enum": ["en", "hi", "kn"] },
+        "themeMode": { "type": "string", "enum": ["SYSTEM", "LIGHT", "DARK"] },
+        "accentPreset": { "type": "string", "enum": ["BLUE", "TEAL", "GREEN", "PURPLE", "ORANGE", "ROSE", "INDIGO", "EMERALD", "TERRACOTTA", "SAPPHIRE", "PLUM", "CUSTOM"] },
+        "customAccentHex": { "type": "string" },
+        "currencyCode": { "type": "string" },
+        "dateFormat": { "type": "string" },
+        "defaultPaymentMethod": { "type": "string", "enum": ["CASH", "UPI", "BANK_TRANSFER", "CARD", "CHEQUE", "CREDIT", "OTHER"] },
+        "defaultLowStockMilli": { "type": "integer" },
+        "defaultTargetStockMilli": { "type": "integer" },
+        "allowNegativeStock": { "type": "boolean" },
+        "defaultUnit": { "type": "string" },
+        "defaultCreditLimitPaise": { "type": "integer" },
+        "invoicePrefix": { "type": "string" },
+        "nextInvoiceNumber": { "type": "integer" },
+        "defaultTaxBps": { "type": "integer" },
+        "allowSaleDiscount": { "type": "boolean" },
+        "costingMethod": { "type": "string", "enum": ["MOVING_WEIGHTED_AVERAGE"] },
+        "defaultCountryCode": { "type": "string" },
+        "notificationsEnabled": { "type": "boolean" },
+        "quietHoursStart": { "type": "integer" },
+        "quietHoursEnd": { "type": "integer" },
+        "licenseStatus": { "type": "string", "enum": ["ACTIVE", "DEMO", "PENDING", "SUSPENDED"] },
+        "licenseNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "memberUids", "appDisplayName", "businessName", "ownerName", "currencyCode", "costingMethod", "createdAt", "updatedAt"]
+    },
+    "BusinessMember": {
+      "title": "BusinessMember",
+      "description": "Verified business membership and role.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "role": { "type": "string", "enum": ["OWNER", "ADMIN", "STAFF"] },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessId", "ownerId", "memberUids", "role", "displayName", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Udhaar Khata customer record with atomically maintained balance projection in paise.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "fullName": { "type": "string" },
+        "mobile": { "type": "string" },
+        "whatsappNumber": { "type": "string" },
+        "address": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUri": { "type": "string" },
+        "openingBalancePaise": { "type": "integer" },
+        "currentBalancePaise": { "type": "integer" },
+        "totalCreditPaise": { "type": "integer" },
+        "totalPaidPaise": { "type": "integer" },
+        "totalSalesPaise": { "type": "integer" },
+        "creditLimitPaise": { "type": "integer" },
+        "category": { "type": "string" },
+        "tags": { "type": "array" },
+        "notes": { "type": "string" },
+        "udhaarFrequency": { "type": "string" },
+        "repaymentFrequency": { "type": "string" },
+        "expectedPaymentDateEpochMs": { "type": "integer" },
+        "preferredLanguage": { "type": "string", "enum": ["en", "hi", "kn"] },
+        "preferredPaymentMethod": { "type": "string" },
+        "currentCycleNumber": { "type": "integer" },
+        "whatsappOptOut": { "type": "boolean" },
+        "archived": { "type": "boolean" },
+        "dueDateEpochMs": { "type": "integer" },
+        "lastTransactionEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "fullName", "openingBalancePaise", "currentBalancePaise", "totalCreditPaise", "totalPaidPaise", "totalSalesPaise", "whatsappOptOut", "archived", "createdAt", "updatedAt"]
+    },
+    "CustomerTransaction": {
+      "title": "CustomerTransaction",
+      "description": "Immutable append-only customer ledger entry in paise with itemized snapshots and payment allocations.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "type": { "type": "string", "enum": ["UDHAAR", "PAYMENT_RECEIVED", "PARTIAL_PAYMENT", "FULL_SETTLEMENT", "CUSTOMER_ADVANCE", "DEBIT_ADJUSTMENT", "CREDIT_ADJUSTMENT", "RETURN_CREDIT_NOTE", "REVERSAL"] },
+        "amountPaise": { "type": "integer" },
+        "signedDeltaPaise": { "type": "integer" },
+        "balanceAfterPaise": { "type": "integer" },
+        "currencyCode": { "type": "string" },
+        "transactionDateEpochMs": { "type": "integer" },
+        "description": { "type": "string" },
+        "paymentMethod": { "type": "string" },
+        "customPaymentMethod": { "type": "string" },
+        "referenceNumber": { "type": "string" },
+        "reversedTransactionId": { "type": "string" },
+        "cycleNumber": { "type": "integer" },
+        "items": { "type": "array" },
+        "allocations": { "type": "array" },
+        "allocationMode": { "type": "string" },
+        "advanceCreatedPaise": { "type": "integer" },
+        "advanceAppliedPaise": { "type": "integer" },
+        "receiptUri": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "idempotencyKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "customerId", "customerName", "type", "amountPaise", "signedDeltaPaise", "balanceAfterPaise", "currencyCode", "transactionDateEpochMs", "createdByUid", "idempotencyKey", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Inventory catalog item storing quantities in milli-units and money in paise.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "imageUri": { "type": "string" },
+        "sku": { "type": "string" },
+        "barcode": { "type": "string" },
+        "category": { "type": "string" },
+        "brand": { "type": "string" },
+        "purchaseCostPaise": { "type": "integer" },
+        "avgCostPaise": { "type": "integer" },
+        "sellingPricePaise": { "type": "integer" },
+        "taxRateBps": { "type": "integer" },
+        "stockMilli": { "type": "integer" },
+        "minStockMilli": { "type": "integer" },
+        "targetStockMilli": { "type": "integer" },
+        "unit": { "type": "string" },
+        "preferredSupplierId": { "type": "string" },
+        "preferredSupplierName": { "type": "string" },
+        "expiryDateEpochMs": { "type": "integer" },
+        "mfgDateEpochMs": { "type": "integer" },
+        "description": { "type": "string" },
+        "quantityTracked": { "type": "boolean" },
+        "stockStatus": { "type": "string", "enum": ["AVAILABLE", "DAMAGED", "EXPIRED", "UNAVAILABLE"] },
+        "archived": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "name", "purchaseCostPaise", "avgCostPaise", "sellingPricePaise", "stockMilli", "minStockMilli", "targetStockMilli", "unit", "archived", "createdAt", "updatedAt"]
+    },
+    "InventoryMovement": {
+      "title": "InventoryMovement",
+      "description": "Immutable append-only stock movement record.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "deltaMilli": { "type": "integer" },
+        "stockAfterMilli": { "type": "integer" },
+        "unit": { "type": "string" },
+        "unitCostPaise": { "type": "integer" },
+        "movementType": { "type": "string", "enum": ["OPENING_STOCK", "ADD_STOCK", "REDUCE_STOCK", "ADJUSTMENT", "DAMAGED", "EXPIRED", "CUSTOMER_RETURN", "SUPPLIER_RETURN", "PURCHASE_RECEIPT", "SALE_DEDUCTION", "PHYSICAL_COUNT"] },
+        "sourceReference": { "type": "string" },
+        "reason": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "idempotencyKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "productId", "productName", "deltaMilli", "stockAfterMilli", "unit", "movementType", "actorUid", "idempotencyKey", "createdAt"]
+    },
+    "RestockItem": {
+      "title": "RestockItem",
+      "description": "Shopkeeper Stock To Bring checklist item supporting full and partial purchases.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "normalizedName": { "type": "string" },
+        "requestedQtyMilli": { "type": "integer" },
+        "purchasedQtyMilli": { "type": "integer" },
+        "remainingQtyMilli": { "type": "integer" },
+        "unit": { "type": "string" },
+        "supplierId": { "type": "string" },
+        "supplierName": { "type": "string" },
+        "estimatedCostPaise": { "type": "integer" },
+        "notes": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "PARTIALLY_BOUGHT", "BOUGHT", "CANCELLED"] },
+        "linkedProductId": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "name", "normalizedName", "purchasedQtyMilli", "status", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "RestockHistoryEntry": {
+      "title": "RestockHistoryEntry",
+      "description": "Immutable append-only stock to-bring and availability audit history.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "restockItemId": { "type": "string" },
+        "productId": { "type": "string" },
+        "itemName": { "type": "string" },
+        "actionType": { "type": "string", "enum": ["ADDED_TO_BRING", "PARTIALLY_PURCHASED", "MARKED_BOUGHT", "STOCK_ADJUSTED", "STOCK_REDUCED", "MARKED_DAMAGED", "MARKED_EXPIRED", "MARKED_OUT_OF_STOCK", "EXPIRING_ALERT"] },
+        "qtyMilli": { "type": "integer" },
+        "unit": { "type": "string" },
+        "purchasePricePaise": { "type": "integer" },
+        "supplierName": { "type": "string" },
+        "statusAfter": { "type": "string" },
+        "notes": { "type": "string" },
+        "eventEpochMs": { "type": "integer" },
+        "actorUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "itemName", "actionType", "statusAfter", "eventEpochMs", "actorUid", "createdAt"]
+    },
+    "ManualProfitEntry": {
+      "title": "ManualProfitEntry",
+      "description": "Merchant-entered historical or daily manual profit/loss record kept separate from calculated profit.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "dateEpochMs": { "type": "integer" },
+        "dateKey": { "type": "string" },
+        "amountPaise": { "type": "integer" },
+        "description": { "type": "string" },
+        "notes": { "type": "string" },
+        "source": { "type": "string" },
+        "attachmentUri": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "dateEpochMs", "dateKey", "amountPaise", "description", "source", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Supplier profile with payable tracking in paise.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "whatsappNumber": { "type": "string" },
+        "address": { "type": "string" },
+        "gstin": { "type": "string" },
+        "contactPerson": { "type": "string" },
+        "notes": { "type": "string" },
+        "totalPurchasedPaise": { "type": "integer" },
+        "totalPaidPaise": { "type": "integer" },
+        "payableBalancePaise": { "type": "integer" },
+        "archived": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "name", "totalPurchasedPaise", "totalPaidPaise", "payableBalancePaise", "archived", "createdAt", "updatedAt"]
+    },
+    "PurchaseOrder": {
+      "title": "PurchaseOrder",
+      "description": "Supplier purchase / refill order with receipt and payment tracking.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "orderNumber": { "type": "string" },
+        "supplierId": { "type": "string" },
+        "supplierName": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "PARTIALLY_RECEIVED", "RECEIVED", "CANCELLED"] },
+        "items": { "type": "array" },
+        "subtotalPaise": { "type": "integer" },
+        "discountPaise": { "type": "integer" },
+        "taxPaise": { "type": "integer" },
+        "totalPaise": { "type": "integer" },
+        "paidPaise": { "type": "integer" },
+        "payablePaise": { "type": "integer" },
+        "paymentMethod": { "type": "string" },
+        "expectedDeliveryEpochMs": { "type": "integer" },
+        "orderDateEpochMs": { "type": "integer" },
+        "notes": { "type": "string" },
+        "receiptKeys": { "type": "array" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "orderNumber", "supplierId", "supplierName", "status", "items", "subtotalPaise", "discountPaise", "taxPaise", "totalPaise", "paidPaise", "payablePaise", "orderDateEpochMs", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "Sale": {
+      "title": "Sale",
+      "description": "Point-of-sale invoice with tax, discount, split payment, COGS, and return support.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "invoiceNumber": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "items": { "type": "array" },
+        "subtotalPaise": { "type": "integer" },
+        "discountPaise": { "type": "integer" },
+        "taxablePaise": { "type": "integer" },
+        "taxPaise": { "type": "integer" },
+        "grandTotalPaise": { "type": "integer" },
+        "cogsPaise": { "type": "integer" },
+        "cashPaidPaise": { "type": "integer" },
+        "upiPaidPaise": { "type": "integer" },
+        "bankPaidPaise": { "type": "integer" },
+        "otherPaidPaise": { "type": "integer" },
+        "creditAmountPaise": { "type": "integer" },
+        "paymentStatus": { "type": "string", "enum": ["PAID", "PARTIAL", "CREDIT", "RETURNED", "PARTIALLY_RETURNED"] },
+        "returnedAmountPaise": { "type": "integer" },
+        "returnedCogsPaise": { "type": "integer" },
+        "returnReason": { "type": "string" },
+        "saleDateEpochMs": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "idempotencyKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "invoiceNumber", "items", "subtotalPaise", "discountPaise", "taxablePaise", "taxPaise", "grandTotalPaise", "cogsPaise", "cashPaidPaise", "upiPaidPaise", "bankPaidPaise", "otherPaidPaise", "creditAmountPaise", "paymentStatus", "returnedAmountPaise", "returnedCogsPaise", "saleDateEpochMs", "createdByUid", "idempotencyKey", "createdAt", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Business operating expense record with payment status and recurrence tracking.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "amountPaise": { "type": "integer" },
+        "category": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "UPI", "BANK_TRANSFER", "CARD", "CHEQUE", "OTHER"] },
+        "customPaymentMethod": { "type": "string" },
+        "paidStatus": { "type": "string", "enum": ["PAID", "UNPAID_BILL", "PARTIALLY_PAID"] },
+        "paidAmountPaise": { "type": "integer" },
+        "remainingAmountPaise": { "type": "integer" },
+        "description": { "type": "string" },
+        "vendorName": { "type": "string" },
+        "billNumber": { "type": "string" },
+        "referenceNumber": { "type": "string" },
+        "notes": { "type": "string" },
+        "receiptUri": { "type": "string" },
+        "expenseDateEpochMs": { "type": "integer" },
+        "paidDateEpochMs": { "type": "integer" },
+        "dueDateEpochMs": { "type": "integer" },
+        "reminderEnabled": { "type": "boolean" },
+        "recurrenceType": { "type": "string", "enum": ["ONE_TIME", "DAILY", "WEEKLY", "MONTHLY", "YEARLY", "CUSTOM"] },
+        "recurrenceIntervalDays": { "type": "integer" },
+        "recurrenceStartEpochMs": { "type": "integer" },
+        "recurrenceEndEpochMs": { "type": "integer" },
+        "nextDueDateEpochMs": { "type": "integer" },
+        "parentRecurrenceId": { "type": "string" },
+        "recurrenceActive": { "type": "boolean" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "amountPaise", "category", "paymentMethod", "paidStatus", "description", "expenseDateEpochMs", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "MessageTemplate": {
+      "title": "MessageTemplate",
+      "description": "Customizable WhatsApp message template.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "templateKey": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "templateKey", "title", "body", "createdAt", "updatedAt"]
+    },
+    "ReminderTask": {
+      "title": "ReminderTask",
+      "description": "Customer, supplier, or stock reminder task with truthful WhatsApp handoff status.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "targetType": { "type": "string", "enum": ["CUSTOMER", "SUPPLIER", "STOCK"] },
+        "targetId": { "type": "string" },
+        "targetName": { "type": "string" },
+        "phone": { "type": "string" },
+        "templateKey": { "type": "string" },
+        "messagePreview": { "type": "string" },
+        "amountPaise": { "type": "integer" },
+        "scheduledEpochMs": { "type": "integer" },
+        "status": { "type": "string", "enum": ["DRAFT", "READY_TO_OPEN", "OPENED_BY_MERCHANT", "MANUALLY_COMPLETED", "OPTED_OUT"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "targetType", "targetId", "targetName", "messagePreview", "amountPaise", "scheduledEpochMs", "status", "createdAt", "updatedAt"]
+    },
+    "IdempotencyRecord": {
+      "title": "IdempotencyRecord",
+      "description": "Atomic duplicate-submission guard for financial and inventory transactions.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "operation": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "operation", "actorUid", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private authenticated user profile and preferences."
+    },
+    "/businessLicenses/{businessId}": {
+      "schema": { "$ref": "#/entities/BusinessLicense" },
+      "description": "Admin-managed B2B business license status (client read-only)."
+    },
+    "/businesses/{businessId}": {
+      "schema": { "$ref": "#/entities/Business" },
+      "description": "Business profile and settings scoped to verified members."
+    },
+    "/businesses/{businessId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/BusinessMember" },
+      "description": "Business membership and RBAC role."
+    },
+    "/businesses/{businessId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Customer accounts and Udhaar balances."
+    },
+    "/businesses/{businessId}/customerTransactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/CustomerTransaction" },
+      "description": "Immutable customer ledger entries."
+    },
+    "/businesses/{businessId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Product catalog and stock projections."
+    },
+    "/businesses/{businessId}/inventoryMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/InventoryMovement" },
+      "description": "Immutable inventory stock movements."
+    },
+    "/businesses/{businessId}/restockItems/{itemId}": {
+      "schema": { "$ref": "#/entities/RestockItem" },
+      "description": "Smart Stock To Bring checklist items."
+    },
+    "/businesses/{businessId}/restockHistory/{historyId}": {
+      "schema": { "$ref": "#/entities/RestockHistoryEntry" },
+      "description": "Immutable append-only stock to-bring and availability history."
+    },
+    "/businesses/{businessId}/manualProfits/{entryId}": {
+      "schema": { "$ref": "#/entities/ManualProfitEntry" },
+      "description": "Merchant-recorded manual profit and loss entries."
+    },
+    "/businesses/{businessId}/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "Suppliers and payable balances."
+    },
+    "/businesses/{businessId}/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/PurchaseOrder" },
+      "description": "Purchase and refill orders."
+    },
+    "/businesses/{businessId}/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/Sale" },
+      "description": "Sales invoices, split payments, and returns."
+    },
+    "/businesses/{businessId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Recorded operating expenses with partial payment and recurrence tracking."
+    },
+    "/businesses/{businessId}/messageTemplates/{templateId}": {
+      "schema": { "$ref": "#/entities/MessageTemplate" },
+      "description": "Editable WhatsApp message templates."
+    },
+    "/businesses/{businessId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/ReminderTask" },
+      "description": "Scheduled reminders and handoff history."
+    },
+    "/businesses/{businessId}/idempotencyKeys/{keyId}": {
+      "schema": { "$ref": "#/entities/IdempotencyRecord" },
+      "description": "Atomic duplicate-submission prevention records."
+    }
+  }
+}
